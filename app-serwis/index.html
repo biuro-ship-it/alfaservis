@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E07B1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AlfaSerwis" />
+  <title>AlfaSerwis – Zgłoś usterkę</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber:    #E07B1A;
+      --amber-dk: #B85E0A;
+      --amber-lt: #FDF0E0;
+      --navy:     #18223A;
+      --navy-lt:  #253454;
+      --cream:    #FDFAF5;
+      --gray:     #6B7280;
+      --white:    #FFFFFF;
+      --red:      #DC2626;
+      --red-lt:   #FEF2F2;
+      --green:    #16A34A;
+      --green-lt: #F0FDF4;
+      --blue:     #2563EB;
+      --blue-lt:  #EFF6FF;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: #F1F5F9;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .app-header {
+      background: var(--navy);
+      padding: calc(16px + var(--safe-top)) 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.3);
+    }
+    .app-logo { display: flex; align-items: center; gap: 10px; }
+    .app-logo .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--amber); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem;
+    }
+    .app-logo .brand { color: var(--white); font-weight: 800; font-size: 1rem; line-height: 1.1; }
+    .app-logo .sub { color: rgba(255,255,255,.55); font-size: .72rem; font-weight: 400; }
+    .header-call {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.1); color: var(--white);
+      padding: 9px 14px; border-radius: 50px;
+      font-size: .82rem; font-weight: 700; text-decoration: none;
+    }
+
+    /* ── MAIN SCROLL AREA ── */
+    .app-body {
+      padding: 20px 16px;
+      padding-bottom: calc(28px + var(--safe-bot));
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── TYP ZGŁOSZENIA ── */
+    .section-title {
+      font-size: .78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .8px; color: var(--gray); margin-bottom: 10px;
+    }
+    .type-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-bottom: 24px;
+    }
+    .type-btn {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 18px 8px 14px;
+      border-radius: 16px; border: 2.5px solid #DDE3EE;
+      background: var(--white); cursor: pointer;
+      transition: all .2s; -webkit-tap-highlight-color: transparent;
+      min-height: 90px; user-select: none;
+    }
+    .type-btn .t-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .type-btn .t-label {
+      font-size: .8rem; font-weight: 700; color: var(--gray);
+      text-align: center; line-height: 1.25;
+    }
+    /* AWARIA */
+    .type-btn[data-type="awaria"].active,
+    .type-btn[data-type="awaria"]:active {
+      background: var(--red-lt); border-color: var(--red); color: var(--red);
+    }
+    .type-btn[data-type="awaria"].active .t-label { color: var(--red); }
+    /* NAPRAWA */
+    .type-btn[data-type="naprawa"].active,
+    .type-btn[data-type="naprawa"]:active {
+      background: var(--amber-lt); border-color: var(--amber); color: var(--amber-dk);
+    }
+    .type-btn[data-type="naprawa"].active .t-label { color: var(--amber-dk); }
+    /* KONSULTACJA */
+    .type-btn[data-type="konsultacja"].active,
+    .type-btn[data-type="konsultacja"]:active {
+      background: var(--blue-lt); border-color: var(--blue); color: var(--blue);
+    }
+    .type-btn[data-type="konsultacja"].active .t-label { color: var(--blue); }
+
+    /* ── FORMULARZ ── */
+    .card {
+      background: var(--white); border-radius: 18px;
+      padding: 20px 18px; margin-bottom: 16px;
+      box-shadow: 0 2px 16px rgba(24,34,58,.07);
+    }
+    .card-head {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 14px;
+      border-bottom: 1px solid #EEF0F4;
+    }
+    .card-head-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--amber-lt); color: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .card-head-txt h3 { font-size: .92rem; font-weight: 700; }
+    .card-head-txt p { font-size: .78rem; color: var(--gray); }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block; font-size: .8rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 6px;
+    }
+    .field label .req { color: var(--red); margin-left: 2px; }
+    .field input, .field textarea {
+      width: 100%; padding: 13px 16px;
+      border: 2px solid #DDE3EE; border-radius: 12px;
+      font-size: 1rem; font-family: 'Inter', sans-serif;
+      color: var(--navy); background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: none; border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(224,123,26,.12);
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field .hint {
+      font-size: .75rem; color: var(--gray); margin-top: 5px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .field .hint svg { flex-shrink: 0; }
+
+    .saved-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-lt); color: var(--green);
+      font-size: .75rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 50px; margin-top: 6px;
+    }
+
+    /* ── WYŚLIJ ── */
+    .submit-btn {
+      width: 100%; padding: 18px;
+      background: var(--amber); color: var(--white);
+      border: none; border-radius: 16px; cursor: pointer;
+      font-size: 1.1rem; font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(224,123,26,.40);
+      min-height: 58px; -webkit-tap-highlight-color: transparent;
+    }
+    .submit-btn:hover { background: var(--amber-dk); }
+    .submit-btn:active { transform: scale(.98); }
+    .submit-btn:disabled { background: #C5C5C5; box-shadow: none; cursor: not-allowed; }
+
+    /* ── PREVIEW SMS ── */
+    .sms-preview {
+      background: var(--navy-lt); border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 16px; display: none;
+    }
+    .sms-preview .lbl {
+      font-size: .72rem; font-weight: 700; color: rgba(255,255,255,.5);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px;
+    }
+    .sms-preview .msg {
+      font-size: .9rem; color: var(--white); line-height: 1.5; word-break: break-word;
+    }
+
+    /* ── SUKCES ── */
+    .success-screen {
+      display: none; text-align: center; padding: 40px 20px;
+    }
+    .success-screen .big-icon { font-size: 4rem; margin-bottom: 16px; }
+    .success-screen h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .success-screen p { color: var(--gray); margin-bottom: 28px; line-height: 1.65; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--navy); color: var(--white);
+      padding: 14px 28px; border-radius: 50px;
+      font-weight: 700; font-size: .95rem; border: none;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+    }
+
+    /* ── INFO TARNÓW ── */
+    .info-box {
+      background: var(--amber-lt); border: 1.5px solid rgba(224,123,26,.25);
+      border-radius: 12px; padding: 12px 16px;
+      font-size: .82rem; color: var(--amber-dk); margin-bottom: 16px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .info-box svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* ── BŁĄD ── */
+    .field.error input,
+    .field.error textarea {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(220,38,38,.10);
+    }
+    .field .err-msg {
+      font-size: .75rem; color: var(--red); margin-top: 4px; display: none;
+    }
+    .field.error .err-msg { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-logo">
+    <div class="icon">🔧</div>
+    <div>
+      <div class="brand">AlfaSerwis</div>
+      <div class="sub">Hydraulik Tarnów</div>
+    </div>
+  </div>
+  <a class="header-call" href="tel:531140390">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    531 140 390
+  </a>
+</header>
+
+<!-- GŁÓWNA ZAWARTOŚĆ -->
+<main class="app-body">
+
+  <!-- FORMULARZ (domyślnie widoczny) -->
+  <div id="formScreen">
+
+    <!-- INFO -->
+    <div class="info-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+      Obsługujemy tylko teren <strong>&nbsp;miasta Tarnów</strong>. Piotr Zagata – Hydraulik.
+    </div>
+
+    <!-- TYP ZGŁOSZENIA -->
+    <p class="section-title">Wybierz typ zgłoszenia *</p>
+    <div class="type-grid">
+      <button class="type-btn" data-type="awaria" type="button">
+        <span class="t-icon">🚨</span>
+        <span class="t-label">AWARIA</span>
+      </button>
+      <button class="type-btn" data-type="naprawa" type="button">
+        <span class="t-icon">🔧</span>
+        <span class="t-label">NAPRAWA</span>
+      </button>
+      <button class="type-btn" data-type="konsultacja" type="button">
+        <span class="t-icon">💬</span>
+        <span class="t-label">KONSUL&shy;TACJA</span>
+      </button>
+    </div>
+
+    <!-- DANE KONTAKTOWE -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon">👤</div>
+        <div class="card-head-txt">
+          <h3>Twoje dane</h3>
+          <p>Abyśmy mogli oddzwonić</p>
+        </div>
+      </div>
+
+      <div class="field" id="field-name">
+        <label>Imię <span class="req">*</span></label>
+        <input type="text" id="inp-name" placeholder="np. Jan" autocomplete="given-name" inputmode="text" />
+        <span class="err-msg">Podaj swoje imię</span>
+      </div>
+
+      <div class="field" id="field-phone">
+        <label>Numer telefonu <span class="req">*</span></label>
+        <input type="tel" id="inp-phone" placeholder="np. 600 123 456" autocomplete="tel" inputmode="tel" />
+        <div class="hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Oddzwonimy na ten numer
+        </div>
+        <span class="err-msg">Podaj numer telefonu</span>
+      </div>
+    </div>
+
+    <!-- ADRES -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon">📍</div>
+        <div class="card-head-txt">
+          <h3>Adres w Tarnowie</h3>
+          <p>Gdzie jesteś?</p>
+        </div>
+      </div>
+
+      <div class="field" id="field-address">
+        <label>Ulica i numer <span class="req">*</span></label>
+        <input type="text" id="inp-address" placeholder="np. ul. Krakowska 15 m. 3" autocomplete="street-address" inputmode="text" />
+        <div id="saved-addr-badge" class="saved-badge" style="display:none">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Adres zapamiętany
+        </div>
+        <span class="err-msg">Podaj adres</span>
+      </div>
+
+      <div class="field">
+        <label>Opis problemu (opcjonalnie)</label>
+        <textarea id="inp-desc" placeholder="Krótko opisz usterkę, np. cieknie kran w łazience, zalany sufit…" rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- PODGLĄD SMS -->
+    <div class="sms-preview" id="smsPreview">
+      <div class="lbl">📨 Treść SMS do serwisu</div>
+      <div class="msg" id="smsText">–</div>
+    </div>
+
+    <!-- PRZYCISK WYŚLIJ -->
+    <button class="submit-btn" id="submitBtn" type="button" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Wyślij zgłoszenie SMS
+    </button>
+    <p style="text-align:center;font-size:.75rem;color:var(--gray);margin-top:10px;">
+      Otworzy się aplikacja SMS z gotową wiadomością.<br>Serwis oddzwoni wkrótce po otrzymaniu.
+    </p>
+
+  </div><!-- /#formScreen -->
+
+  <!-- EKRAN POTWIERDZENIA (ukryty) -->
+  <div class="success-screen" id="successScreen">
+    <div class="big-icon">✅</div>
+    <h2>Zgłoszenie wysłane!</h2>
+    <p>
+      SMS do serwisu powinien być wysłany.<br>
+      <strong>Piotr Zagata oddzwoni wkrótce</strong> na Twój numer telefonu.<br><br>
+      W razie pilnej potrzeby zadzwoń bezpośrednio:
+    </p>
+    <a href="tel:531140390" style="display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#fff;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1.05rem;text-decoration:none;margin-bottom:20px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      531 140 390
+    </a>
+    <br />
+    <button class="back-btn" id="backBtn" type="button">
+      ← Nowe zgłoszenie
+    </button>
+  </div>
+
+</main>
+
+<script>
+/* ============================================
+   AlfaSerwis – PWA Logic
+   ============================================ */
+
+const STORAGE_KEY  = 'alfaserwis_saved';
+const SERWIS_TEL   = '531140390';
+
+/* ── Stan aplikacji ── */
+let selectedType = null;
+
+/* ── Elementy DOM ── */
+const typeBtns    = document.querySelectorAll('.type-btn');
+const inpName     = document.getElementById('inp-name');
+const inpPhone    = document.getElementById('inp-phone');
+const inpAddr     = document.getElementById('inp-address');
+const inpDesc     = document.getElementById('inp-desc');
+const submitBtn   = document.getElementById('submitBtn');
+const smsPreview  = document.getElementById('smsPreview');
+const smsText     = document.getElementById('smsText');
+const formScreen  = document.getElementById('formScreen');
+const successScr  = document.getElementById('successScreen');
+const savedBadge  = document.getElementById('saved-addr-badge');
+
+/* ── Wczytaj zapisane dane z localStorage ── */
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.address) {
+      inpAddr.value = data.address;
+      savedBadge.style.display = 'inline-flex';
+    }
+    if (data.phone) {
+      inpPhone.value = data.phone;
+    }
+  } catch (e) { /* ignoruj */ }
+}
+
+/* ── Zapisz dane ── */
+function saveData() {
+  try {
+    const data = { address: inpAddr.value.trim(), phone: inpPhone.value.trim() };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) { /* ignoruj */ }
+}
+
+/* ── Wybór typu zgłoszenia ── */
+typeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    typeBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedType = btn.dataset.type;
+    updatePreview();
+    validate();
+  });
+});
+
+/* ── Walidacja i aktualizacja podglądu SMS ── */
+function validate() {
+  const name  = inpName.value.trim();
+  const phone = inpPhone.value.trim();
+  const addr  = inpAddr.value.trim();
+  const ok    = selectedType && name && phone && addr;
+  submitBtn.disabled = !ok;
+  if (ok) updatePreview();
+  return ok;
+}
+
+function updatePreview() {
+  const name  = inpName.value.trim();
+  const phone = inpPhone.value.trim();
+  const addr  = inpAddr.value.trim();
+  const desc  = inpDesc.value.trim();
+  if (!selectedType || !name || !phone || !addr) {
+    smsPreview.style.display = 'none'; return;
+  }
+  const typeLabel = {
+    awaria:      '🚨 AWARIA',
+    naprawa:     '🔧 NAPRAWA',
+    konsultacja: '💬 KONSULTACJA',
+  }[selectedType] || selectedType.toUpperCase();
+
+  let msg = `${typeLabel}\nImię: ${name}\nTel: ${phone}\nAdres: ${addr}, Tarnów`;
+  if (desc) msg += `\nOpis: ${desc}`;
+
+  smsText.textContent = msg;
+  smsPreview.style.display = 'block';
+  return msg;
+}
+
+/* ── Obsługa zdarzeń input ── */
+[inpName, inpPhone, inpAddr, inpDesc].forEach(el => {
+  el.addEventListener('input', () => {
+    validate();
+    // pokaż badge jeśli adres jest wpisany
+    if (el === inpAddr && el.value.trim()) {
+      savedBadge.style.display = 'none'; // ukryj "zapamiętany" gdy edytujesz
+    }
+  });
+});
+
+/* ── Wyślij SMS ── */
+submitBtn.addEventListener('click', () => {
+  // Walidacja z podświetleniem błędów
+  let hasError = false;
+  const checks = [
+    { id: 'field-name',    inp: inpName,  msg: 'Podaj swoje imię' },
+    { id: 'field-phone',   inp: inpPhone, msg: 'Podaj numer telefonu' },
+    { id: 'field-address', inp: inpAddr,  msg: 'Podaj adres' },
+  ];
+  checks.forEach(({ id, inp }) => {
+    const field = document.getElementById(id);
+    if (!inp.value.trim()) {
+      field.classList.add('error');
+      hasError = true;
+    } else {
+      field.classList.remove('error');
+    }
+  });
+  if (hasError || !selectedType) return;
+
+  // Zbuduj treść SMS
+  const msg = updatePreview();
+  if (!msg) return;
+
+  // Zapisz adres i telefon do localStorage
+  saveData();
+  savedBadge.style.display = 'inline-flex';
+
+  // Otwórz aplikację SMS
+  // Android: sms:NR?body=TREŚĆ
+  // iOS:     sms:NR&body=TREŚĆ
+  const body    = encodeURIComponent(msg);
+  const isIOS   = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const smsLink = isIOS
+    ? `sms:${SERWIS_TEL}&body=${body}`
+    : `sms:${SERWIS_TEL}?body=${body}`;
+
+  window.location.href = smsLink;
+
+  // Pokaż ekran potwierdzenia po chwili (SMS otwiera się w tle)
+  setTimeout(() => {
+    formScreen.style.display  = 'none';
+    successScr.style.display  = 'block';
+  }, 800);
+});
+
+/* ── Powrót do formularza ── */
+document.getElementById('backBtn').addEventListener('click', () => {
+  successScr.style.display  = 'none';
+  formScreen.style.display  = 'block';
+  // Wyczyść tylko typ i opis, adres i telefon zostawiamy
+  typeBtns.forEach(b => b.classList.remove('active'));
+  selectedType = null;
+  inpDesc.value = '';
+  smsPreview.style.display = 'none';
+  submitBtn.disabled = true;
+});
+
+/* ── Rejestracja Service Worker ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(() => { /* SW opcjonalny – ignoruj błąd na localhost */ });
+  });
+}
+
+/* ── Init ── */
+loadSaved();
+</script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piotr Zagata – Hydraulik Tarnów | Alfaserwis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --terra:    #C0451A;
+      --terra-dk: #8B2E0E;
+      --terra-lt: #FFF0E8;
+      --olive:    #3D5A2A;
+      --olive-lt: #EDF3E8;
+      --sand:     #F7F2EB;
+      --sand-dk:  #EDE4D5;
+      --brown:    #4A2E1A;
+      --gray:     #6B6560;
+      --white:    #FFFFFF;
+      --radius:   14px;
+      --shadow:   0 3px 20px rgba(74,46,26,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; background: var(--sand); color: var(--brown); line-height: 1.65; font-size: 17px; }
+
+    h1, h2, h3 { font-family: 'Lora', serif; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--terra-dk);
+      padding: 10px 5%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .topbar span { color: rgba(255,255,255,.8); font-size: .85rem; }
+    .topbar a { color: #FFD4B8; font-weight: 700; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; border-bottom: 3px solid var(--terra-lt);
+      box-shadow: 0 2px 8px rgba(74,46,26,.08);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-brand { display: flex; flex-direction: column; }
+    .nav-brand .name { font-family: 'Lora', serif; font-weight: 700; font-size: 1.25rem; color: var(--terra); }
+    .nav-brand .sub { font-size: .75rem; color: var(--gray); letter-spacing: .3px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { text-decoration: none; color: var(--brown); font-weight: 600; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-call {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--terra); color: var(--white);
+      padding: 10px 24px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-call:hover { background: var(--terra-dk); }
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--sand-dk);
+      padding: 70px 5%;
+      display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center;
+      border-bottom: 4px solid var(--terra-lt);
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--terra); font-weight: 700; font-size: .82rem;
+      letter-spacing: .8px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero-eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--terra); display: inline-block; }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      color: var(--brown); line-height: 1.25; margin-bottom: 20px; font-weight: 700;
+    }
+    .hero h1 .accent { color: var(--terra); }
+    .hero .lead { font-size: 1.1rem; color: var(--gray); margin-bottom: 36px; max-width: 520px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--terra); color: var(--white);
+      padding: 16px 34px; border-radius: 50px;
+      font-weight: 700; font-size: 1.08rem; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(192,69,26,.35);
+      transition: background .2s, transform .15s;
+    }
+    .btn-main:hover { background: var(--terra-dk); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 2px solid var(--terra); color: var(--terra);
+      padding: 14px 28px; border-radius: 50px;
+      font-weight: 600; font-size: .98rem; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-outline:hover { background: var(--terra-lt); }
+
+    /* Wizytówka fachowca */
+    .card-fachowiec {
+      background: var(--white); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 12px 40px rgba(74,46,26,.15);
+    }
+    .card-fachowiec .card-header {
+      background: linear-gradient(135deg, var(--terra-dk), var(--terra));
+      padding: 28px 28px 24px;
+    }
+    .card-fachowiec .card-header .initials {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: rgba(255,255,255,.2); border: 3px solid rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-size: 1.8rem; font-weight: 700; color: var(--white);
+      margin-bottom: 14px;
+    }
+    .card-fachowiec .card-header h3 { color: var(--white); font-size: 1.15rem; margin-bottom: 2px; }
+    .card-fachowiec .card-header p { color: rgba(255,255,255,.75); font-size: .85rem; }
+    .card-fachowiec .card-body { padding: 24px 28px; }
+    .info-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--terra-lt); }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .icon { font-size: 1.3rem; width: 28px; text-align: center; flex-shrink: 0; }
+    .info-row .text strong { display: block; font-size: .88rem; color: var(--gray); font-weight: 600; }
+    .info-row .text span { font-size: .95rem; color: var(--brown); font-weight: 600; }
+    .info-row .text a { color: var(--terra); text-decoration: none; font-size: 1.2rem; font-weight: 800; }
+    .card-fachowiec .big-call {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--terra); color: var(--white);
+      padding: 16px; margin: 20px 28px 28px;
+      border-radius: 12px; font-weight: 700; font-size: 1.05rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .card-fachowiec .big-call:hover { background: var(--terra-dk); }
+
+    /* ── BANNER ── */
+    .banner {
+      background: var(--olive);
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 40px;
+      padding: 28px 5%; text-align: center;
+    }
+    .banner-item { color: var(--white); }
+    .banner-item .big { font-size: 2rem; font-weight: 700; font-family: 'Lora', serif; }
+    .banner-item .small { font-size: .82rem; color: rgba(255,255,255,.72); margin-top: 2px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 5%; }
+    .chip {
+      display: inline-block; background: var(--terra-lt); color: var(--terra);
+      font-size: .78rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px; margin-bottom: 16px;
+      border: 1px solid rgba(192,69,26,.2);
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 14px; line-height: 1.3; }
+    .lead-text { color: var(--gray); font-size: 1.05rem; margin-bottom: 50px; max-width: 580px; }
+
+    /* ── USŁUGI ── */
+    .services { background: var(--white); }
+    .services-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .serv {
+      border: 2px solid var(--terra-lt); border-radius: var(--radius); padding: 26px 22px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .serv:hover { border-color: var(--terra); box-shadow: 0 6px 20px rgba(192,69,26,.12); }
+    .serv-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .serv-emoji { font-size: 1.8rem; }
+    .serv h3 { font-family: 'Open Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--brown); }
+    .serv p { font-size: .9rem; color: var(--gray); line-height: 1.6; }
+    .serv-price {
+      display: inline-block; margin-top: 12px;
+      background: var(--terra-lt); color: var(--terra);
+      padding: 4px 12px; border-radius: 50px; font-size: .8rem; font-weight: 700;
+    }
+
+    /* ── O MNIE ── */
+    .about { background: var(--sand-dk); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media (max-width: 800px) { .about-inner { grid-template-columns: 1fr; } }
+    .about-visual {
+      background: var(--terra-lt); border-radius: 20px;
+      padding: 40px; text-align: center;
+      border: 2px dashed rgba(192,69,26,.3);
+    }
+    .about-visual .big-initial {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--terra); color: var(--white);
+      font-family: 'Lora', serif; font-size: 2.8rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    }
+    .about-visual h3 { font-size: 1.3rem; color: var(--brown); margin-bottom: 4px; }
+    .about-visual p { font-size: .9rem; color: var(--gray); }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: center; }
+    .badge {
+      background: var(--white); border: 1px solid rgba(192,69,26,.2);
+      padding: 6px 14px; border-radius: 50px;
+      font-size: .82rem; font-weight: 600; color: var(--terra);
+    }
+    .about-text p { font-size: 1.05rem; color: var(--gray); margin-bottom: 20px; }
+    .promise-list { list-style: none; padding: 0; }
+    .promise-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--sand-dk); font-size: .95rem;
+    }
+    .promise-list li:last-child { border-bottom: none; }
+    .promise-list li::before { content: "✓"; color: var(--olive); font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+
+    /* ── KROKI ── */
+    .steps-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+    .step-card {
+      background: var(--white); border-radius: var(--radius); padding: 28px 22px; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--terra-lt); color: var(--terra);
+      font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+      border: 2px solid rgba(192,69,26,.25);
+    }
+    .step-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .step-card p { font-size: .88rem; color: var(--gray); }
+
+    /* ── OPINIE ── */
+    .reviews { background: var(--olive-lt); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .review {
+      background: var(--white); border-radius: var(--radius); padding: 26px 22px;
+      box-shadow: var(--shadow); position: relative;
+    }
+    .review::before {
+      content: """; font-size: 5rem; line-height: .8;
+      font-family: 'Lora', serif; color: var(--terra-lt);
+      position: absolute; top: 12px; right: 18px;
+    }
+    .review .stars { color: #D97706; margin-bottom: 12px; letter-spacing: 2px; }
+    .review p { font-size: .95rem; color: var(--gray); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .rev-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--terra-lt); color: var(--terra);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .95rem;
+    }
+    .rev-name { font-weight: 700; font-size: .9rem; color: var(--brown); }
+    .rev-loc { font-size: .8rem; color: var(--gray); }
+
+    /* ── OBSZAR ── */
+    .area { background: var(--brown); }
+    .area h2 { color: var(--white); }
+    .area .lead-text { color: rgba(255,255,255,.6); }
+    .towns-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+    .town-tag {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: var(--white); padding: 8px 18px; border-radius: 50px;
+      font-size: .9rem; font-weight: 600;
+    }
+    .town-tag.main { background: var(--terra); border-color: transparent; }
+    .area-note { margin-top: 28px; color: rgba(255,255,255,.5); font-size: .88rem; }
+
+    /* ── CTA ── */
+    .cta { background: var(--terra-lt); text-align: center; }
+    .cta-box {
+      background: var(--white); border-radius: 24px; padding: 60px 40px;
+      max-width: 680px; margin: 0 auto;
+      box-shadow: 0 8px 40px rgba(192,69,26,.1);
+      border: 2px solid rgba(192,69,26,.1);
+    }
+    .cta-box .icon-big { font-size: 3rem; margin-bottom: 16px; }
+    .cta-box h2 { margin-bottom: 12px; }
+    .cta-box p { color: var(--gray); margin-bottom: 32px; }
+    .cta-box .phone-link {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--terra); color: var(--white);
+      padding: 20px 48px; border-radius: 50px;
+      font-weight: 800; font-size: 1.4rem; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(192,69,26,.35);
+      transition: background .2s, transform .15s;
+    }
+    .cta-box .phone-link:hover { background: var(--terra-dk); transform: scale(1.03); }
+    .cta-box .subline { margin-top: 18px; font-size: .88rem; color: var(--gray); }
+    .cta-box .subline strong { color: var(--terra); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown); color: rgba(255,255,255,.55);
+      padding: 40px 5%; display: grid;
+      grid-template-columns: 1fr auto; align-items: center; gap: 20px;
+    }
+    @media (max-width: 600px) { footer { grid-template-columns: 1fr; text-align: center; } }
+    footer .footer-brand { font-family: 'Lora', serif; font-size: 1.2rem; color: var(--white); font-weight: 700; }
+    footer .footer-brand span { color: var(--terra); }
+    footer p { font-size: .82rem; margin-top: 4px; }
+    footer a { color: rgba(255,210,185,.9); text-decoration: none; }
+    footer .right { text-align: right; font-size: .82rem; }
+    @media (max-width: 600px) { footer .right { text-align: center; } }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📍 Tarnów i okolice • Dojazd 20 zł • Pn–Sob 7:00–19:00</span>
+  <a href="tel:531140390">☎ 531 140 390</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="name">Hydraulik Tarnów</div>
+    <div class="sub">Piotr Zagata – AlfaSerwis Złota-Rączka</div>
+  </div>
+  <div class="nav-links">
+    <a href="#uslugi">Usługi</a>
+    <a href="#o-mnie">O mnie</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <a class="nav-call" href="tel:531140390">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Zadzwoń
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Lokalny fachowiec od 15 lat</div>
+    <h1>Hydraulik, który <span class="accent">przyjedzie i naprawi</span> – bez zbędnych formalności</h1>
+    <p class="lead">Nazywam się Piotr Zagata i od ponad 15 lat naprawiam usterki hydrauliczne w Tarnowie i okolicach. Odbiorę telefon, przyjadę punktualnie i wytłumaczę co robię – po ludzku.</p>
+    <div class="hero-actions">
+      <a class="btn-main" href="tel:531140390">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        531 140 390 – Zadzwoń
+      </a>
+      <a class="btn-outline" href="#uslugi">Co naprawię ▾</a>
+    </div>
+  </div>
+
+  <div class="card-fachowiec">
+    <div class="card-header">
+      <div class="initials">PZ</div>
+      <h3>Piotr Zagata</h3>
+      <p>Hydraulik, AlfaSerwis Tarnów</p>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="icon">📞</div>
+        <div class="text">
+          <strong>Telefon</strong>
+          <a href="tel:531140390">531 140 390</a>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="icon">🕐</div>
+        <div class="text"><strong>Godziny pracy</strong><span>Pn–Sob, 7:00–19:00</span></div>
+      </div>
+      <div class="info-row">
+        <div class="icon">🚗</div>
+        <div class="text"><strong>Koszt dojazdu</strong><span>20 zł (Tarnów i okolice)</span></div>
+      </div>
+      <div class="info-row">
+        <div class="icon">⏱️</div>
+        <div class="text"><strong>Czas oczekiwania</strong><span>Zazwyczaj tego samego dnia</span></div>
+      </div>
+    </div>
+    <a class="big-call" href="tel:531140390">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Zadzwoń teraz
+    </a>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-item"><div class="big">15+</div><div class="small">lat doświadczenia</div></div>
+  <div class="banner-item"><div class="big">1200+</div><div class="small">napraw w Tarnowie</div></div>
+  <div class="banner-item"><div class="big">20 zł</div><div class="small">dojazd</div></div>
+  <div class="banner-item"><div class="big">Ten sam dzień</div><div class="small">zazwyczaj</div></div>
+</div>
+
+<!-- USŁUGI -->
+<section class="services" id="uslugi">
+  <div class="chip">Zakres usług</div>
+  <h2>Co naprawię w Twoim domu?</h2>
+  <p class="lead-text">Zajmuję się drobniejszymi i poważniejszymi usterkami hydraulicznymi – krany, odpływy, grzejniki, instalacje.</p>
+  <div class="services-wrap">
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">🚿</div><h3>Wymiana baterii i kranów</h3></div>
+      <p>Cieknący kran lub zepsuta bateria prysznicowa? Przyniesiesz swój model lub dobiorę odpowiedni.</p>
+      <span class="serv-price">od 80 zł robocizna</span>
+    </div>
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">💧</div><h3>Usuwanie przecieków</h3></div>
+      <p>Mokra ściana, woda pod zlewem — zlokuję problem i usunę go skutecznie.</p>
+      <span class="serv-price">od 100 zł</span>
+    </div>
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">🪣</div><h3>Udrażnianie odpływów</h3></div>
+      <p>Zatkana umywalka, wanna lub zlew kuchenny — udrożnię profesjonalnym sprzętem.</p>
+      <span class="serv-price">od 90 zł</span>
+    </div>
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">🛁</div><h3>Montaż armatury łazienkowej</h3></div>
+      <p>Nowy prysznic, umywalka, WC czy wanna — podłączę i uszczelnię dokładnie.</p>
+      <span class="serv-price">od 120 zł</span>
+    </div>
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">🔧</div><h3>Naprawy instalacji wod-kan</h3></div>
+      <p>Drobne i większe naprawy rur, złączek i instalacji wodno-kanalizacyjnej.</p>
+      <span class="serv-price">wycena indywidualna</span>
+    </div>
+    <div class="serv">
+      <div class="serv-top"><div class="serv-emoji">🌡️</div><h3>Grzejniki i ogrzewanie</h3></div>
+      <p>Wymiana grzejnika, odpowietrzenie, podłączenie nowego — bez bałaganu.</p>
+      <span class="serv-price">od 200 zł</span>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-size:.88rem;color:var(--gray);">* Dojazd 20 zł. Ceny orientacyjne — wycenę podaję przez telefon. Materiały wyceniane osobno.</p>
+</section>
+
+<!-- O MNIE -->
+<section class="about" id="o-mnie">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="big-initial">P</div>
+      <h3>Piotr Zagata</h3>
+      <p>Hydraulik, Tarnów</p>
+      <div class="about-badges">
+        <span class="badge">15+ lat praktyki</span>
+        <span class="badge">Lokalny fachowiec</span>
+        <span class="badge">Gwarancja pracy</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="chip">O mnie</div>
+      <h2>Tarnowski hydraulik z prawdziwego zdarzenia</h2>
+      <p>Pracuję w Tarnowie od ponad 15 lat. Naprawiam usterki hydrauliczne w domach, mieszkaniach i kamienicach. Nie mam rozbudowanego biura ani call center – odbieram telefon sam i sam przyjeżdżam na naprawę.</p>
+      <p>Zależy mi na tym, żeby moi klienci wiedzieli co robię i ile to kosztuje – bez niespodzianek.</p>
+      <ul class="promise-list">
+        <li>Odbiorę Twój telefon i odpowiem na pytania</li>
+        <li>Przyjadę punktualnie na umówioną godzinę</li>
+        <li>Powiem z czego wynika problem – po ludzku</li>
+        <li>Wycenię pracę przed rozpoczęciem roboty</li>
+        <li>Udzielę gwarancji na wykonaną naprawę</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JAK DZIAŁAM -->
+<section>
+  <div class="chip">Jak to działa</div>
+  <h2>Od telefonu do naprawy – 4 kroki</h2>
+  <p class="lead-text">Prosto i bez komplikacji. Bez formularzy, bez oczekiwania na e-mail, bez kolejki.</p>
+  <div class="steps-wrap">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Dzwonisz</h3>
+      <p>Opisujesz usterkę. Od razu mówię czy mogę pomóc i orientacyjną cenę.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Umawiamy termin</h3>
+      <p>Ustalamy konkretną godzinę. Bez „okna między 8 a 16".</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Przyjeżdżam</h3>
+      <p>Najczęściej tego samego dnia. Mam ze sobą niezbędne narzędzia i części.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h3>Naprawiam i sprawdzamy</h3>
+      <p>Po skończonej pracy upewniamy się razem, że wszystko działa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section class="reviews" id="opinie">
+  <div class="chip">Opinie klientów</div>
+  <h2>Co mówią mieszkańcy Tarnowa?</h2>
+  <p class="lead-text">Pracuję z polecenia – większość klientów trafia do mnie od sąsiadów i znajomych.</p>
+  <div class="reviews-grid">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Zadzwoniłam rano z zalaną łazienką – Pan Piotr był u mnie jeszcze przed południem. Szybko, spokojnie wytłumaczył w czym problem. Polecam!"</p>
+      <div class="reviewer"><div class="rev-av">M</div><div><div class="rev-name">Małgorzata K.</div><div class="rev-loc">Tarnów, Śródmieście</div></div></div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Wymiana baterii w kuchni i łazience. Cena taka jak przez telefon, żadnych niespodzianek. Porządny, solidny fachowiec."</p>
+      <div class="reviewer"><div class="rev-av">Z</div><div><div class="rev-name">Zbigniew W.</div><div class="rev-loc">Tarnów, Krzyż</div></div></div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Udrożnił nam odpływ kuchenny. Szybko i czysto. Teraz działa idealnie. Zdecydowanie polecam sąsiadom!"</p>
+      <div class="reviewer"><div class="rev-av">K</div><div><div class="rev-name">Krystyna i Józef T.</div><div class="rev-loc">Tuchów</div></div></div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Wymienił uszczelki w dwóch kranach i naprawił spłuczkę. Wszystko za rozsądną cenę. Już mam jego numer zapisany na stałe."</p>
+      <div class="reviewer"><div class="rev-av">H</div><div><div class="rev-name">Henryk B.</div><div class="rev-loc">Tarnów, Grabówka</div></div></div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Przyjechał następnego dnia rano, tak jak umówiliśmy. Naprawił przeciek pod wanną. Miły, kulturalny, po naprawie posprzątał po sobie."</p>
+      <div class="reviewer"><div class="rev-av">B</div><div><div class="rev-name">Barbara S.</div><div class="rev-loc">Tarnów, Mościce</div></div></div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Bardzo polecam. Rzadko trafia się fachowiec, który wyjaśni co i dlaczego robi. Pan Piotr dokładnie wytłumaczył na czym polegała usterka."</p>
+      <div class="reviewer"><div class="rev-av">T</div><div><div class="rev-name">Tadeusz M.</div><div class="rev-loc">Żabno</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OBSZAR -->
+<section class="area">
+  <div class="chip" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.2);">Gdzie dojeżdżam</div>
+  <h2>Tarnów i okolice – do 30 km</h2>
+  <p class="lead-text">Obsługuję Tarnów oraz gminy i miejscowości w promieniu ok. 30 km.</p>
+  <div class="towns-wrap">
+    <span class="town-tag main">Tarnów</span>
+    <span class="town-tag">Tuchów</span>
+    <span class="town-tag">Radłów</span>
+    <span class="town-tag">Żabno</span>
+    <span class="town-tag">Wojnicz</span>
+    <span class="town-tag">Zakliczyn</span>
+    <span class="town-tag">Ryglice</span>
+    <span class="town-tag">Skrzyszów</span>
+    <span class="town-tag">Lisia Góra</span>
+    <span class="town-tag">Ciężkowice</span>
+    <span class="town-tag">Wietrzychowice</span>
+  </div>
+  <p class="area-note">Dojazd na terenie Tarnowa i do 30 km – 20 zł. Poza tym obszarem – wycena indywidualna. Zadzwoń i zapytaj.</p>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="kontakt">
+  <div class="cta-box">
+    <div class="icon-big">🔧</div>
+    <h2>Masz problem z hydrauliką?</h2>
+    <p>Zadzwoń – odbiorę telefon i wspólnie ustalimy co trzeba zrobić. Bez formularzy, bez czekania.</p>
+    <a class="phone-link" href="tel:531140390">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      531 140 390
+    </a>
+    <div class="subline">
+      Pn–Sob, 7:00–19:00 &nbsp;|&nbsp; Dojazd <strong>20 zł</strong> &nbsp;|&nbsp; Tarnów i okolice
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">AlfaSerwis <span>Złota-Rączka</span></div>
+    <p>Piotr Zagata – Hydraulik Tarnów &nbsp;|&nbsp; <a href="tel:531140390">531 140 390</a></p>
+  </div>
+  <div class="right">
+    <p>© 2025 AlfaSerwis Tarnów</p>
+    <p style="margin-top:4px;">Tarnów i okolice (do 30 km)</p>
+  </div>
+</footer>
+
+</body>
+</html>
